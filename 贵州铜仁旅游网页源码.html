@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铜仁 · 山水秘境之旅 | 梵净山 · 乌东苗寨 · 抹茶</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --green: #2d8a4e;
+  --teal: #00897b;
+  --dark: #1a2a1a;
+  --cream: #f5f0e8;
+  --matcha: #7cb342;
+  --matcha-light: #aed581;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: var(--cream);
+  color: #2c2c2c;
+  overflow-x: hidden;
+}
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+}
+nav.scrolled { background: rgba(26,42,26,0.95); backdrop-filter: blur(10px); }
+.logo { font-size: 22px; font-weight: bold; color: white; letter-spacing: 3px; }
+.logo span { color: var(--matcha-light); }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  font-size: 14px; letter-spacing: 1px; transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: var(--matcha-light);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: white; }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hero - 真实图片背景 */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1507513319174-e556268bb244?auto=format&fit=crop&w=1920&q=80') center center / cover no-repeat;
+  animation: hero-zoom 20s ease-in-out infinite alternate;
+}
+@keyframes hero-zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(13,40,24,0.7) 0%, rgba(26,42,26,0.5) 50%, rgba(13,40,24,0.7) 100%);
+}
+.hero-content { position: relative; z-index: 2; padding: 20px; }
+.hero-badge {
+  display: inline-block; padding: 6px 20px;
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 50px;
+  color: rgba(255,255,255,0.6); font-size: 12px; letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 64px; font-weight: 800; color: white;
+  letter-spacing: 8px; margin-bottom: 8px;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.hero h1 span { color: var(--matcha-light); }
+.hero p { font-size: 18px; color: rgba(255,255,255,0.6); letter-spacing: 6px; margin-bottom: 40px; }
+.hero-btn {
+  padding: 14px 48px; border: none; border-radius: 50px;
+  background: linear-gradient(135deg, var(--matcha), var(--teal));
+  color: white; font-size: 16px; cursor: pointer; text-decoration: none;
+  letter-spacing: 2px; transition: transform 0.3s, box-shadow 0.3s; display: inline-block;
+}
+.hero-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(124,179,66,0.3); }
+.scroll-indicator {
+  position: absolute; bottom: 40px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.3); font-size: 12px; letter-spacing: 2px;
+  animation: bounce 2s infinite;
+}
+.scroll-indicator .arrow {
+  width: 20px; height: 20px;
+  border-right: 2px solid rgba(255,255,255,0.3);
+  border-bottom: 2px solid rgba(255,255,255,0.3);
+  transform: rotate(45deg);
+}
+@keyframes bounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(8px); } }
+
+/* Sections */
+section { max-width: 100%; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-tag { display: inline-block; font-size: 12px; letter-spacing: 4px; color: var(--matcha); margin-bottom: 12px; }
+.section-header h2 { font-size: 40px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+.section-header p { color: rgba(0,0,0,0.4); font-size: 16px; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+/* 图片卡片 */
+.image-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.image-card:hover { transform: translateY(-4px); }
+.image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+.image-card:hover img { transform: scale(1.05); }
+.image-card-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 30px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  color: white;
+}
+.image-card-overlay h3 { font-size: 20px; margin-bottom: 6px; }
+.image-card-overlay p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+/* 梵净山 */
+.fanjing { padding: 100px 40px; background: linear-gradient(180deg, var(--cream) 0%, #f0ebe0 100%); }
+.fanjing-inner { max-width: 1200px; margin: 0 auto; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 50px; }
+.grid-2 .image-card { height: 350px; }
+
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature-card {
+  background: white; border-radius: 16px; padding: 30px; text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.3s;
+}
+.feature-card:hover { transform: translateY(-4px); }
+.feature-icon { font-size: 36px; margin-bottom: 16px; }
+.feature-card h4 { font-size: 16px; color: var(--dark); margin-bottom: 8px; }
+.feature-card p { font-size: 13px; color: rgba(0,0,0,0.4); line-height: 1.6; }
+
+/* 苗寨 */
+.wudong { padding: 100px 40px; background: linear-gradient(180deg, #f0ebe0 0%, #e8f0e8 100%); }
+.wudong-inner { max-width: 1200px; margin: 0 auto; }
+.grid-reverse { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 50px; }
+.grid-reverse .image-card { height: 400px; }
+
+.culture-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.culture-card {
+  background: white; border-radius: 16px; padding: 30px;
+  display: flex; gap: 20px; align-items: flex-start;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.culture-icon { font-size: 32px; flex-shrink: 0; }
+.culture-card h4 { font-size: 16px; margin-bottom: 6px; color: var(--dark); }
+.culture-card p { font-size: 13px; color: rgba(0,0,0,0.4); line-height: 1.6; }
+
+/* 抹茶 */
+.matcha-section { padding: 100px 40px; background: linear-gradient(180deg, #e8f0e8 0%, #d4e8c8 100%); }
+.matcha-inner { max-width: 1200px; margin: 0 auto; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; }
+.grid-3 .image-card { height: 350px; }
+
+.matcha-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+.matcha-item {
+  background: white; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.3s;
+}
+.matcha-item:hover { transform: translateY(-4px); }
+.matcha-item img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.matcha-item-body { padding: 20px; }
+.matcha-item-body h4 { font-size: 16px; margin-bottom: 8px; color: var(--dark); }
+.matcha-item-body p { font-size: 13px; color: rgba(0,0,0,0.4); line-height: 1.6; }
+
+.matcha-intro {
+  background: rgba(124,179,66,0.06); border-radius: 16px; padding: 40px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+}
+.matcha-fact h3 { font-size: 22px; color: var(--dark); margin-bottom: 16px; }
+.matcha-fact p { font-size: 14px; color: rgba(0,0,0,0.5); line-height: 1.8; }
+.matcha-stats { display: flex; gap: 20px; }
+.matcha-stat { text-align: center; padding: 20px; background: white; border-radius: 12px; flex: 1; }
+.matcha-stat .num { font-size: 28px; font-weight: 700; color: var(--matcha); }
+.matcha-stat .label { font-size: 12px; color: rgba(0,0,0,0.4); margin-top: 4px; }
+
+/* Tips */
+.tips-section { padding: 100px 40px; background: var(--dark); color: white; }
+.tips-inner { max-width: 1200px; margin: 0 auto; }
+.tips-section .section-header h2 { color: white; }
+.tips-section .section-header p { color: rgba(255,255,255,0.4); }
+.tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
+.tip-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 30px; transition: background 0.3s;
+}
+.tip-card:hover { background: rgba(255,255,255,0.08); }
+.tip-card h4 { font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.tip-card ul { list-style: none; }
+.tip-card li { font-size: 13px; color: rgba(255,255,255,0.5); padding: 4px 0; line-height: 1.6; }
+.tip-card li::before { content: '・'; }
+
+/* Photo credit */
+.photo-credit {
+  font-size: 11px; color: rgba(255,255,255,0.3);
+  margin-top: 4px;
+}
+.photo-credit a { color: rgba(255,255,255,0.4); text-decoration: none; }
+.photo-credit a:hover { color: rgba(255,255,255,0.6); }
+
+footer {
+  text-align: center; padding: 40px;
+  background: var(--dark); border-top: 1px solid rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.3); font-size: 12px; letter-spacing: 1px;
+}
+
+@media (max-width: 900px) {
+  .grid-2, .grid-reverse, .grid-3, .matcha-intro { grid-template-columns: 1fr; }
+  .features-grid, .matcha-showcase, .tips-grid { grid-template-columns: 1fr; }
+  .culture-grid { grid-template-columns: 1fr; }
+  .matcha-stats { flex-direction: column; }
+  .hero h1 { font-size: 36px; letter-spacing: 4px; }
+  .section-header h2 { font-size: 28px; }
+  nav { padding: 12px 20px; }
+  .nav-links { gap: 15px; }
+  .nav-links a { font-size: 12px; }
+  .grid-2 .image-card, .grid-reverse .image-card { height: 250px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="logo">铜仁<span>·</span>旅</div>
+  <ul class="nav-links">
+    <li><a href="#fanjing">梵净山</a></li>
+    <li><a href="#wudong">乌东苗寨</a></li>
+    <li><a href="#matcha">抹茶</a></li>
+    <li><a href="#tips">攻略</a></li>
+  </ul>
+</nav>
+
+<!-- ====== Hero ====== -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">GUIZHOU · TONGREN</div>
+    <h1>铜仁·<span>山水秘境</span></h1>
+    <p>梵天净土 · 苗寨风情 · 抹茶之都</p>
+    <a href="#fanjing" class="hero-btn">开始探索</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>向下探索</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ====== 梵净山 ====== -->
+<section class="fanjing" id="fanjing">
+  <div class="fanjing-inner">
+    <div class="section-header">
+      <div class="section-tag">— UNESCO 世界自然遗产 —</div>
+      <h2>⛰️ 梵净山</h2>
+      <p>武陵之巅，梵天净土。云海日出、奇峰怪石、古刹梵音，被誉为"天空之城"</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="image-card">
+        <img src="https://images.unsplash.com/photo-1517248980687-80aa4dfd5218?auto=format&fit=crop&w=800&q=80" alt="梵净山云海" loading="lazy">
+        <div class="image-card-overlay">
+          <h3>红云金顶 · 天空之城</h3>
+          <p>海拔 2572 米，武陵山脉主峰。云海翻涌时金顶宛如悬浮于天际的仙山</p>
+          <div class="photo-credit">📷 <a href="https://unsplash.com" target="_blank">Unsplash</a></div>
+        </div>
+      </div>
+      <div class="image-card">
+        <img src="https://images.unsplash.com/photo-1591116446368-2078ad1c0fea?auto=format&fit=crop&w=800&q=80" alt="原始森林" loading="lazy">
+        <div class="image-card-overlay">
+          <h3>原始森林 · 生物宝库</h3>
+          <p>同纬度保存最完好的原始森林，生活着黔金丝猴、珙桐等珍稀物种</p>
+          <div class="photo-credit">📷 <a href="https://unsplash.com" target="_blank">Unsplash</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌄</div>
+        <h4>云海日出</h4>
+        <p>清晨登上金顶，万丈霞光穿透云海，群山如岛屿浮于云涛之上</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏛️</div>
+        <h4>古刹梵音</h4>
+        <p>释迦殿与弥勒殿隔天桥相望，晨钟暮鼓回荡在云海之间</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🪨</div>
+        <h4>奇峰怪石</h4>
+        <p>万米睡佛、蘑菇石、万卷书——大自然亿万年雕刻出的鬼斧神工</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 乌东苗寨 ====== -->
+<section class="wudong" id="wudong">
+  <div class="wudong-inner">
+    <div class="section-header">
+      <div class="section-tag">— 千年苗寨 · 活态博物馆 —</div>
+      <h2>🏘️ 乌东苗寨</h2>
+      <p>隐匿于雷公山深处的苗族古寨，吊脚楼群依山而建，银饰叮当、芦笙悠扬</p>
+    </div>
+
+    <div class="grid-reverse">
+      <div class="image-card">
+        <img src="https://images.unsplash.com/photo-1498571628996-4d231358195c?auto=format&fit=crop&w=800&q=80" alt="苗寨风光" loading="lazy">
+        <div class="image-card-overlay">
+          <h3>吊脚楼 · 苗族建筑活化石</h3>
+          <p>依山而建，不用一钉一铆，全靠榫卯结构。清晨晨雾中宛如世外桃源</p>
+          <div class="photo-credit">📷 <a href="https://unsplash.com" target="_blank">Unsplash</a></div>
+        </div>
+      </div>
+      <div class="image-card">
+        <img src="https://images.unsplash.com/photo-1523760957528-55d1d540360d?auto=format&fit=crop&w=800&q=80" alt="苗族文化" loading="lazy">
+        <div class="image-card-overlay">
+          <h3>银饰 · 苗族无字史书</h3>
+          <p>穿在身上的史书。盛装时的银角、银项圈在阳光下闪耀千年记忆</p>
+          <div class="photo-credit">📷 <a href="https://unsplash.com" target="_blank">Unsplash</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="culture-grid">
+      <div class="culture-card">
+        <div class="culture-icon">🪈</div>
+        <div>
+          <h4>芦笙舞 · 山谷回响</h4>
+          <p>苗家人从会走路就会跳舞。芦笙响起，男女老少围成圈翩翩起舞</p>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="culture-icon">🍚</div>
+        <div>
+          <h4>长桌宴 · 苗家待客之道</h4>
+          <p>几十张长桌一字排开，酸汤鱼、腊肉、糯米饭摆满桌面</p>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="culture-icon">🧵</div>
+        <div>
+          <h4>苗绣 · 指尖上的山河</h4>
+          <p>以针为笔、以线为墨，在布上绣出蝴蝶妈妈、龙纹、花鸟</p>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="culture-icon">🌾</div>
+        <div>
+          <h4>梯田 · 大地的指纹</h4>
+          <p>春来水满如镜，秋收金黄遍野，苗家人用双手在大地上刻下的年轮</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 抹茶 ====== -->
+<section class="matcha-section" id="matcha">
+  <div class="matcha-inner">
+    <div class="section-header">
+      <div class="section-tag">— 中国抹茶之都 —</div>
+      <h2>🍵 铜仁抹茶</h2>
+      <p>北纬 27° 的黄金产茶带，梵净山云雾滋养的高山茶园，孕育出中国最好的抹茶</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="image-card">
+        <img src="https://images.unsplash.com/photo-1579765875481-1bc20e5a4a49?auto=format&fit=crop&w=800&q=80" alt="茶园风光" loading="lazy">
+        <div class="image-card-overlay">
+          <h3>高山茶园 · 云雾滋养</h3>
+          <p>海拔 800-1200 米的高山茶园，终年云雾缭绕，茶氨酸含量极高</p>
+          <div class="photo-credit">📷 <a href="https://unsplash.com" target="_blank">Unsplash</a></div>
+        </div>
+      </div>
+      <div class="image-card">
+        <img src="https://images.unsplash.com/photo-1587366871222-de49f73382b9?auto=format&fit=crop&w=800&q=80" alt="茶叶特写" loading="lazy">
+        <div class="image-card-overlay">
+          <h3>覆盖栽培 · 翠绿如玉</h3>
+          <p>采摘前 20 天遮阳覆盖，积累更多叶绿素和氨基酸，造就鲜亮的翠绿色</p>
+          <div class="photo-credit">📷 <a href="https://unsplash.com" target="_blank">Unsplash</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="matcha-showcase">
+      <div class="matcha-item">
+        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" alt="抹茶饮品" loading="lazy">
+        <div class="matcha-item-body">
+          <h4>🍵 抹茶饮品</h4>
+          <p>纯抹茶、抹茶拿铁、抹茶冰沙——鲜亮的翠绿色和浓郁的茶香征服了年轻一代的味蕾</p>
+        </div>
+      </div>
+      <div class="matcha-item">
+        <img src="https://images.unsplash.com/photo-1717398804885-a6c22b3e5c2f?auto=format&fit=crop&w=600&q=80" alt="抹茶甜品" loading="lazy">
+        <div class="matcha-item-body">
+          <h4>🍰 抹茶甜品</h4>
+          <p>抹茶蛋糕、冰淇淋、生巧——微苦与甜腻完美结合，独特的茶香风味</p>
+        </div>
+      </div>
+      <div class="matcha-item">
+        <img src="https://images.unsplash.com/photo-1582785513054-8d1bf9d69c1a?auto=format&fit=crop&w=600&q=80" alt="抹茶美食" loading="lazy">
+        <div class="matcha-item-body">
+          <h4>🍜 抹茶美食</h4>
+          <p>抹茶面条、抹茶饺子、抹茶凉粉——铜仁人将抹茶融入日常饮食的创意</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="matcha-intro">
+      <div class="matcha-fact">
+        <h3>一抹知春秋</h3>
+        <p>铜仁抹茶采用覆盖栽培——采摘前 20 天用遮阳网覆盖茶蓬，阻断阳光直射，促使茶芽积累更多叶绿素和氨基酸。采摘后经蒸汽杀青、低温干燥、石磨碾磨，最终得到翠绿细腻的超微粉末。铜仁现已成为中国最大的抹茶生产基地，被誉为 <strong>"中国抹茶之都"</strong>。</p>
+      </div>
+      <div class="matcha-stats">
+        <div class="matcha-stat">
+          <div class="num">3.2<small style="font-size:14px">万吨</small></div>
+          <div class="label">年产量</div>
+        </div>
+        <div class="matcha-stat">
+          <div class="num">8<small style="font-size:14px">万亩</small></div>
+          <div class="label">茶园面积</div>
+        </div>
+        <div class="matcha-stat">
+          <div class="num">600+</div>
+          <div class="label">茶企数量</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 旅行攻略 ====== -->
+<section class="tips-section" id="tips">
+  <div class="tips-inner">
+    <div class="section-header">
+      <div class="section-tag" style="color: var(--matcha-light);">— 行前必读 —</div>
+      <h2>🗺️ 铜仁旅行攻略</h2>
+      <p>一份实用指南，让你的铜仁之旅不留遗憾</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h4>🚄 交通指南</h4>
+        <ul>
+          <li>高铁直达铜仁站 &amp; 铜仁南站</li>
+          <li>梵净山景区距市区约1.5小时车程</li>
+          <li>乌东苗寨建议自驾或包车前往</li>
+          <li>景区间有旅游巴士接驳</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>📅 最佳季节</h4>
+        <ul>
+          <li>春季（3-5月）：山花烂漫，茶园新绿</li>
+          <li>夏季（6-8月）：避暑胜地，云海最佳观期</li>
+          <li>秋季（9-11月）：天高云淡，梯田金黄</li>
+          <li>冬季（12-2月）：雪景梵净山，宛如仙境</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>📋 行程推荐</h4>
+        <ul>
+          <li>D1: 抵达铜仁 → 游览市区</li>
+          <li>D2: 梵净山全天（早起看日出）</li>
+          <li>D3: 乌东苗寨深度体验（住苗寨）</li>
+          <li>D4: 抹茶茶园参观 → 返程</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>🍜 必吃美食</h4>
+        <ul>
+          <li>梵净山珍菌火锅（野生菌）</li>
+          <li>铜仁抹茶拿铁（本地限定）</li>
+          <li>乌东苗寨酸汤鱼</li>
+          <li>抹茶凉粉 &amp; 抹茶糍粑</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>🏨 住宿推荐</h4>
+        <ul>
+          <li>梵净山脚下民宿（推开窗就是山）</li>
+          <li>乌东苗寨吊脚楼客栈（沉浸式体验）</li>
+          <li>铜仁市区星级酒店</li>
+          <li>抹茶主题民宿（茶园风光）</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>⚠️ 注意事项</h4>
+        <ul>
+          <li>梵净山需提前预约门票</li>
+          <li>登山备好雨具和保暖衣物</li>
+          <li>尊重苗族风俗习惯</li>
+          <li>抹茶伴手礼建议最后一天买</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  🌐 铜仁 · 山水秘境之旅 &nbsp;|&nbsp; 世界制作 &nbsp;|&nbsp; Photo credit: Unsplash
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+</script>
+</body>
+</html>
